@@ -3,7 +3,7 @@
 // mock-ups): a real chase, a real kitchen, a real escape.
 import { CONFIG } from './config.js';
 import { STATES } from './main.js';
-import { FARMER_STATES } from './farmer.js';
+import { Farmer, FARMER_STATES } from './farmer.js';
 
 // Shared helper: put the game into a playing stage with a set scene.
 function playStage(game, stageIndex, setup) {
@@ -43,6 +43,8 @@ export function stageScene(game, shot) {
         g.hazards.throwKnife({ x: 820, y: 700 }, { x: g.turkey.x + 40, y: g.turkey.y - 20 });
         const k = g.hazards.knives[0];
         k.x = 920; k.y = 730;
+        // The farmyard's outdoor oven, glowing in the top of the frame.
+        g.world.ovens[0] = { x: 1250, y: 560, r: CONFIG.hazards.ovenRadius, flicker: 1 };
         // A haystack and corn near the action so the scene reads as a farm.
         g.world.haystacks[0] = { x: 1150, y: 980, r: 52 };
         g.world.corn[0] = { x: 1080, y: 700, taken: false, bob: 0 };

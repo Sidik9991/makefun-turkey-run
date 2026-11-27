@@ -254,7 +254,7 @@ class Game {
   }
 
   // Handle for the screenshot tooling and the play-test.
-  state() {
+  stateName() {
     return this.state;
   }
 }
@@ -266,6 +266,11 @@ function applyShot() {
   if (!SHOT || game._shotApplied) return;
   game._shotApplied = true;
   stageScene(game, SHOT);
+  // A staged scene is a posed render of the game's own state: freeze the
+  // simulation so the chase, the knife and the dash hold still for the
+  // shutter (the live game, without ?shot=, always runs). Animation time
+  // still advances, so ovens flicker and the alert pulse beats.
+  game.shotFrozen = true;
   window.__shotReady = true;
 }
 
@@ -275,7 +280,7 @@ function frame(now) {
   last = now;
   applyShot();
   try {
-    game.update(dt);
+    if (!game.shotFrozen) game.update(dt);
     game.render();
   } catch (e) {
     window.__errors.push(String(e && e.message || e));

@@ -229,8 +229,8 @@ export class Renderer {
     // Shadow.
     c.fillStyle = 'rgba(0,0,0,0.25)';
     c.beginPath(); c.ellipse(0, 20, 26, 9, 0, 0, Math.PI * 2); c.fill();
-    // Tail fan (behind the body, fans toward the back).
-    const back = t.facing + Math.PI;
+    // Tail fan (behind the body, fanning away from where it looks).
+    const back = t.facing;
     c.save(); c.rotate(back);
     for (let i = -2; i <= 2; i++) {
       c.save(); c.rotate(i * 0.32);
@@ -354,43 +354,40 @@ export class Renderer {
     const c = this.ctx;
     const W = this.canvas.width;
     c.save();
-    // Top bar.
+    // Top bar: score left, corn + distance next, stage centre, hearts right.
     c.fillStyle = 'rgba(43,29,14,0.88)';
     c.fillRect(0, 0, W, 64);
     c.fillStyle = PALETTE.cream;
-    c.font = 'bold 26px sans-serif'; c.textAlign = 'left';
-    c.fillText(`SCORE ${hud.score}`, 18, 41);
-    c.font = 'bold 20px sans-serif';
-    c.fillText(`🌽 ${hud.corn}  •  DIST ${Math.floor(hud.distance)} m`, 220, 39);
+    c.font = 'bold 24px sans-serif'; c.textAlign = 'left';
+    c.fillText(`SCORE ${hud.score}`, 18, 40);
+    c.font = '18px sans-serif';
+    c.fillText(`🌽 ${hud.corn}  •  DIST ${Math.floor(hud.distance)} m`, 205, 38);
     c.textAlign = 'center';
-    c.font = 'bold 22px sans-serif';
-    c.fillText(`${hud.stageName}  —  ${hud.stageSub}`, W / 2, 26);
-    c.font = '16px sans-serif';
-    c.fillStyle = '#ffd23f';
-    c.fillText(`STAGE ${hud.stage + 1}/3  •  ${hud.stageTimeLeft}s left`, W / 2, 50);
+    c.font = 'bold 20px sans-serif';
+    c.fillText(`${hud.stageName}  •  STAGE ${hud.stage + 1}/3  •  ${hud.stageTimeLeft}s left`, W / 2, 39);
     // Hearts, top right.
     c.textAlign = 'right';
-    c.font = '26px sans-serif';
+    c.font = '24px sans-serif';
     let hearts = '';
     for (let i = 0; i < 3; i++) hearts += i < hud.lives ? '❤' : '♡';
     c.fillStyle = '#ff5a4a';
-    c.fillText(hearts, W - 18, 41);
-    // Dash cooldown bar, bottom left.
-    const bw = 180;
+    c.fillText(hearts, W - 18, 40);
+    // Dash cooldown bar, bottom left: label sits on the bar, never below it.
+    const bw = 250, bh = 30, bx = 18, by = this.canvas.height - 46;
     c.fillStyle = 'rgba(43,29,14,0.8)';
-    c.fillRect(18, this.canvas.height - 40, bw + 16, 28);
+    c.fillRect(bx, by, bw, bh);
     c.fillStyle = '#3d8b37';
-    c.fillRect(26, this.canvas.height - 33, bw * hud.dashReady, 14);
-    c.fillStyle = PALETTE.cream; c.font = 'bold 14px sans-serif'; c.textAlign = 'left';
-    c.fillText(hud.dashReady >= 1 ? 'DASH READY — SPACE' : 'DASH…', 26, this.canvas.height - 12);
-    // Distance progress bar, bottom centre.
-    const pw = 420, px = (W - pw) / 2;
+    c.fillRect(bx + 4, by + 4, (bw - 8) * hud.dashReady, bh - 8);
+    c.fillStyle = '#fff'; c.font = 'bold 13px sans-serif'; c.textAlign = 'center';
+    c.fillText(hud.dashReady >= 1 ? 'DASH READY — SPACE' : 'DASH…', bx + bw / 2, by + 20);
+    // Distance progress bar, bottom centre, label on the bar.
+    const pw = 420, px = (W - pw) / 2, py = this.canvas.height - 46;
     c.fillStyle = 'rgba(43,29,14,0.8)';
-    c.fillRect(px - 8, this.canvas.height - 40, pw + 16, 28);
+    c.fillRect(px, py, pw, bh);
     c.fillStyle = '#ffd23f';
-    c.fillRect(px, this.canvas.height - 33, pw * hud.progress, 14);
-    c.fillStyle = PALETTE.cream; c.font = 'bold 14px sans-serif'; c.textAlign = 'center';
-    c.fillText(`ESCAPE ${Math.floor(hud.progress * 100)}% — ${hud.stageName} → FOREST`, W / 2, this.canvas.height - 12);
+    c.fillRect(px + 4, py + 4, (pw - 8) * hud.progress, bh - 8);
+    c.fillStyle = '#fff'; c.font = 'bold 13px sans-serif'; c.textAlign = 'center';
+    c.fillText(`ESCAPE ${Math.floor(hud.progress * 100)}% — ${hud.stageName} → FOREST`, W / 2, py + 20);
     // Danger banner when a farmer is chasing.
     if (hud.chased) {
       const pulse = 0.6 + 0.4 * Math.sin(this.time * 8);
@@ -435,11 +432,11 @@ export class Renderer {
     c.font = '20px sans-serif';
     c.fillText('Outrun the farmer. Dodge the knives. Slip past the ovens.', W / 2, 268);
     c.fillText('Hide in the haystacks. Reach the forest gate.', W / 2, 296);
-    const blink = Math.floor(time * 2) % 2 === 0;
-    if (blink) {
-      c.fillStyle = '#fff'; c.font = 'bold 26px sans-serif';
-      c.fillText('PRESS ENTER  or  CLICK TO PLAY', W / 2, 352);
-    }
+    // Pulsing prompt: always readable, never blinking out of the screenshot.
+    c.globalAlpha = 0.6 + 0.4 * Math.sin(time * 3);
+    c.fillStyle = '#fff'; c.font = 'bold 26px sans-serif';
+    c.fillText('PRESS ENTER  or  CLICK TO PLAY', W / 2, 352);
+    c.globalAlpha = 1;
     c.fillStyle = '#ffd23f'; c.font = '18px sans-serif';
     c.fillText('WASD / arrows to run  •  SPACE to dash  •  3 stages: farmyard → barn → kitchen', W / 2, 392);
     void turkey;
@@ -483,11 +480,10 @@ export class Renderer {
       c.fillText(v, W / 2 + 280, y);
       y += 38;
     }
-    const blink = Math.floor(this.time * 2) % 2 === 0;
-    if (blink) {
-      c.fillStyle = '#fff'; c.font = 'bold 26px sans-serif'; c.textAlign = 'center';
-      c.fillText('PRESS ENTER TO RUN AGAIN', W / 2, 560);
-    }
+    c.globalAlpha = 0.6 + 0.4 * Math.sin(this.time * 3);
+    c.fillStyle = '#fff'; c.font = 'bold 26px sans-serif'; c.textAlign = 'center';
+    c.fillText('PRESS ENTER TO RUN AGAIN', W / 2, 560);
+    c.globalAlpha = 1;
   }
 
   drawStageCard(stageName, stageSub) {

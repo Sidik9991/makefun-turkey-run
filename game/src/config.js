@@ -39,7 +39,7 @@ export const CONFIG = {
   },
 
   stages: [
-    { name: 'FARMYARD', sub: 'Stage 1 — slip past the farmer', ovens: 0, knives: 0, corn: 8, haystacks: 4, farmerCount: 1 },
+    { name: 'FARMYARD', sub: 'Stage 1 — slip past the farmer', ovens: 1, knives: 1, corn: 8, haystacks: 4, farmerCount: 1 },
     { name: 'BARN', sub: 'Stage 2 — the barn is watching', ovens: 1, knives: 1, corn: 10, haystacks: 5, farmerCount: 1 },
     { name: 'KITCHEN', sub: 'Stage 3 — past the ovens, out the gate', ovens: 3, knives: 2, corn: 12, haystacks: 3, farmerCount: 2 },
   ],
