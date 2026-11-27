@@ -260,6 +260,7 @@ class Game {
 }
 
 const game = new Game();
+game.input = input; // handle for play-testing: read keys / movement live
 window.__game = game;
 
 function applyShot() {

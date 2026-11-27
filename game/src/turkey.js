@@ -43,6 +43,7 @@ export class Turkey {
     // Ease toward the wanted velocity; friction stops the waddle fast.
     const tx = mv.x * speed, ty = mv.y * speed;
     this.vx += (tx - this.vx) * Math.min(1, 14 * dt);
+    this.vy += (ty - this.vy) * Math.min(1, 14 * dt);
 
     this.x += this.vx * dt;
     this.y += this.vy * dt;

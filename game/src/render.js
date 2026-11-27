@@ -433,7 +433,7 @@ export class Renderer {
     c.fillText('Outrun the farmer. Dodge the knives. Slip past the ovens.', W / 2, 268);
     c.fillText('Hide in the haystacks. Reach the forest gate.', W / 2, 296);
     // Pulsing prompt: always readable, never blinking out of the screenshot.
-    c.globalAlpha = 0.6 + 0.4 * Math.sin(time * 3);
+    c.globalAlpha = 0.78 + 0.22 * Math.sin(time * 3);
     c.fillStyle = '#fff'; c.font = 'bold 26px sans-serif';
     c.fillText('PRESS ENTER  or  CLICK TO PLAY', W / 2, 352);
     c.globalAlpha = 1;
@@ -480,7 +480,7 @@ export class Renderer {
       c.fillText(v, W / 2 + 280, y);
       y += 38;
     }
-    c.globalAlpha = 0.6 + 0.4 * Math.sin(this.time * 3);
+    c.globalAlpha = 0.78 + 0.22 * Math.sin(this.time * 3);
     c.fillStyle = '#fff'; c.font = 'bold 26px sans-serif'; c.textAlign = 'center';
     c.fillText('PRESS ENTER TO RUN AGAIN', W / 2, 560);
     c.globalAlpha = 1;
